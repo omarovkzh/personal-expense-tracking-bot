@@ -13,6 +13,13 @@ from sqlalchemy.ext.asyncio import (
 from sqlalchemy.pool import StaticPool
 
 
+def ensure_sqlite_directory(database_url: str) -> None:
+    """Create the parent folder of a file-based SQLite database (no-op for other URLs)."""
+    url = make_url(database_url)
+    if url.get_backend_name() == "sqlite" and url.database not in (None, "", ":memory:"):
+        Path(url.database).parent.mkdir(parents=True, exist_ok=True)
+
+
 def create_engine(database_url: str, *, echo: bool = False) -> AsyncEngine:
     """Create an async engine; SQLite gets foreign keys enabled (off by default there)."""
     url = make_url(database_url)
@@ -24,8 +31,8 @@ def create_engine(database_url: str, *, echo: bool = False) -> AsyncEngine:
             # One shared connection, otherwise every connection sees its own empty DB.
             kwargs["poolclass"] = StaticPool
             kwargs["connect_args"] = {"check_same_thread": False}
-        elif url.database:
-            Path(url.database).parent.mkdir(parents=True, exist_ok=True)
+        else:
+            ensure_sqlite_directory(database_url)
 
     engine = create_async_engine(url, **kwargs)
 
