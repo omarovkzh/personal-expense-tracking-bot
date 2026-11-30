@@ -48,13 +48,17 @@ cp .env.example .env   # then put the token from @BotFather into BOT_TOKEN
 docker compose up -d --build
 ```
 
-Without Docker:
+Without Docker (needs Python 3.11+; check with `python --version`):
 
 ```bash
-python -m venv .venv && source .venv/bin/activate && pip install -e ".[dev]"
+python -m venv .venv && source .venv/bin/activate && pip install --upgrade pip && pip install -e ".[dev]"
 cp .env.example .env   # then put the token from @BotFather into BOT_TOKEN
 alembic upgrade head && python -m app.main
 ```
+
+> Upgrading `pip` first matters: pip older than 21.3 can't do editable installs of
+> `pyproject.toml`-only projects and fails with *"File setup.py or setup.cfg not found"*.
+> On macOS the default `python` may be the old system 3.9, so use `python3.12` (`brew install python@3.12`).
 
 ### Configuration
 
