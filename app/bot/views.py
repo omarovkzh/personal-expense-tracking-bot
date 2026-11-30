@@ -6,6 +6,7 @@ from app.bot.texts import t
 from app.db.models import Expense
 from app.services.categories import CATEGORIES_BY_SLUG
 from app.services.money import format_money
+from app.services.stats import Period, Report
 
 
 def category_label(language: str, slug: str) -> tuple[str, str]:
@@ -25,4 +26,46 @@ def render_saved(language: str, expense: Expense) -> str:
         emoji=emoji,
         category=name,
         note=note,
+    )
+
+
+def count_label(language: str, n: int) -> str:
+    """ "1 expense" / "5 расходов" with correct plural forms."""
+    if language == "ru":
+        if n % 10 == 1 and n % 100 != 11:
+            word = "расход"
+        elif 2 <= n % 10 <= 4 and not 12 <= n % 100 <= 14:
+            word = "расхода"
+        else:
+            word = "расходов"
+    else:
+        word = "expense" if n == 1 else "expenses"
+    return f"{n} {word}"
+
+
+def render_report(language: str, period: Period, report: Report, currency: str) -> str:
+    """Total plus a per-category breakdown for /today, /week, /month."""
+    period_name = t(language, f"period_{period.value}")
+    if report.count == 0:
+        return t(language, "report_empty", period=period_name)
+    lines = []
+    for share in report.categories:
+        emoji, name = category_label(language, share.slug)
+        lines.append(
+            t(
+                language,
+                "report_line",
+                emoji=emoji,
+                category=name,
+                amount=format_money(share.total_minor, currency),
+                percent=share.percent,
+            )
+        )
+    return t(
+        language,
+        "report",
+        period=period_name,
+        total=format_money(report.total_minor, currency),
+        count=count_label(language, report.count),
+        lines="\n".join(lines),
     )

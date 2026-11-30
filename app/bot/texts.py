@@ -46,6 +46,13 @@ TEXTS: dict[str, dict[str, str]] = {
         ),
         "err_non_positive": "Сумма должна быть больше нуля.",
         "err_too_large": "Слишком большая сумма. Проверь, нет ли лишних нулей 🙂",
+        "period_today": "Сегодня",
+        "period_week": "Эта неделя",
+        "period_month": "Этот месяц",
+        "report": "📊 <b>{period}</b>\nВсего: <b>{total}</b> ({count})\n\n{lines}",
+        "report_line": "{emoji} {category} — {amount} ({percent}%)",
+        "report_empty": "📊 <b>{period}</b>\nРасходов пока нет. Напиши, например: "
+        "<code>кофе 1500</code>",
     },
     "en": {
         "start": (
@@ -86,6 +93,13 @@ TEXTS: dict[str, dict[str, str]] = {
         ),
         "err_non_positive": "The amount must be greater than zero.",
         "err_too_large": "That amount is too large. Check for extra zeros 🙂",
+        "period_today": "Today",
+        "period_week": "This week",
+        "period_month": "This month",
+        "report": "📊 <b>{period}</b>\nTotal: <b>{total}</b> ({count})\n\n{lines}",
+        "report_line": "{emoji} {category} — {amount} ({percent}%)",
+        "report_empty": "📊 <b>{period}</b>\nNo expenses yet. Try sending: "
+        "<code>coffee 1500</code>",
     },
 }
 
