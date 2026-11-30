@@ -3,6 +3,7 @@ from collections.abc import AsyncIterator
 import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.config import Settings
 from app.db.base import Base
 from app.db.repositories import CategoryRepository, UserRepository
 from app.db.session import create_engine, create_session_factory
@@ -24,3 +25,8 @@ async def session() -> AsyncIterator[AsyncSession]:
         )
         yield db_session
     await engine.dispose()
+
+
+@pytest.fixture
+def settings() -> Settings:
+    return Settings(_env_file=None, bot_token="123:test")  # type: ignore[call-arg]
