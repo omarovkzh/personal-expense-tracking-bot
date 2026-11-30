@@ -1,0 +1,26 @@
+from collections.abc import AsyncIterator
+
+import pytest
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.db.base import Base
+from app.db.repositories import CategoryRepository, UserRepository
+from app.db.session import create_engine, create_session_factory
+
+
+@pytest.fixture
+async def session() -> AsyncIterator[AsyncSession]:
+    """Fresh in-memory SQLite database per test, schema created and categories seeded."""
+    engine = create_engine("sqlite+aiosqlite:///:memory:")
+    async with engine.begin() as conn:
+        await conn.run_sync(Base.metadata.create_all)
+    async with create_session_factory(engine)() as db_session:
+        await CategoryRepository(db_session).seed_defaults()
+        await UserRepository(db_session).get_or_create(
+            1, language="ru", timezone="Asia/Almaty", currency="KZT"
+        )
+        await UserRepository(db_session).get_or_create(
+            2, language="en", timezone="Asia/Almaty", currency="KZT"
+        )
+        yield db_session
+    await engine.dispose()
