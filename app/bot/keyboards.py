@@ -1,11 +1,15 @@
 """Inline keyboards and their typed callback data."""
 
+from collections.abc import Sequence
+
 from aiogram.filters.callback_data import CallbackData
 from aiogram.types import InlineKeyboardMarkup
 from aiogram.utils.keyboard import InlineKeyboardBuilder
 
 from app.bot.texts import t
+from app.db.models import Expense
 from app.services.categories import DEFAULT_CATEGORIES
+from app.services.money import format_money
 
 
 class LanguageCb(CallbackData, prefix="lang"):
@@ -58,4 +62,22 @@ def categories_keyboard(language: str, expense_id: int) -> InlineKeyboardMarkup:
             callback_data=CategoryCb(expense_id=expense_id, slug=category.slug),
         )
     builder.adjust(2)
+    return builder.as_markup()
+
+
+class DeleteCb(CallbackData, prefix="del"):
+    """User asked to delete an expense from the /last list."""
+
+    expense_id: int
+
+
+def last_keyboard(expenses: Sequence[Expense]) -> InlineKeyboardMarkup:
+    """One delete button per listed expense, numbered like the list text."""
+    builder = InlineKeyboardBuilder()
+    for number, expense in enumerate(expenses, start=1):
+        label = f"🗑 {number}. {format_money(expense.amount_minor, expense.currency)}"
+        if expense.note:
+            label += f" {expense.note[:20]}"
+        builder.button(text=label, callback_data=DeleteCb(expense_id=expense.id))
+    builder.adjust(1)
     return builder.as_markup()

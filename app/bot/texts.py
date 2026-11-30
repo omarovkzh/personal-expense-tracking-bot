@@ -53,6 +53,11 @@ TEXTS: dict[str, dict[str, str]] = {
         "report_line": "{emoji} {category} — {amount} ({percent}%)",
         "report_empty": "📊 <b>{period}</b>\nРасходов пока нет. Напиши, например: "
         "<code>кофе 1500</code>",
+        "last_title": "🕘 <b>Последние расходы</b>\n\n{lines}\n\nНажми на кнопку, чтобы удалить.",
+        "last_empty": "Расходов пока нет. Напиши, например: <code>кофе 1500</code>",
+        "deleted": "Удалено",
+        "export_empty": "Пока нечего выгружать — расходов нет.",
+        "export_caption": "📎 Все расходы: {count}",
     },
     "en": {
         "start": (
@@ -100,6 +105,11 @@ TEXTS: dict[str, dict[str, str]] = {
         "report_line": "{emoji} {category} — {amount} ({percent}%)",
         "report_empty": "📊 <b>{period}</b>\nNo expenses yet. Try sending: "
         "<code>coffee 1500</code>",
+        "last_title": "🕘 <b>Latest expenses</b>\n\n{lines}\n\nTap a button to delete one.",
+        "last_empty": "No expenses yet. Try sending: <code>coffee 1500</code>",
+        "deleted": "Deleted",
+        "export_empty": "Nothing to export yet — you have no expenses.",
+        "export_caption": "📎 All expenses: {count}",
     },
 }
 

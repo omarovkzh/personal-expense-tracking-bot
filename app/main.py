@@ -7,6 +7,7 @@ from aiogram import Bot
 from aiogram.client.default import DefaultBotProperties
 from aiogram.enums import ParseMode
 
+from app.bot.commands import set_bot_commands
 from app.bot.factory import create_dispatcher
 from app.core.config import get_settings
 from app.core.logging import setup_logging
@@ -28,6 +29,7 @@ async def main() -> None:
 
     logger.info("starting bot", extra={"database": engine.url.render_as_string()})
     try:
+        await set_bot_commands(bot)
         await dispatcher.start_polling(bot)
     finally:
         await bot.session.close()

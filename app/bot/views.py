@@ -1,6 +1,8 @@
 """Pure text rendering of domain objects (no aiogram calls), so it is easy to test."""
 
+from collections.abc import Sequence
 from html import escape
+from zoneinfo import ZoneInfo
 
 from app.bot.texts import t
 from app.db.models import Expense
@@ -69,3 +71,17 @@ def render_report(language: str, period: Period, report: Report, currency: str) 
         count=count_label(language, report.count),
         lines="\n".join(lines),
     )
+
+
+def render_last(language: str, expenses: Sequence[Expense], tz: ZoneInfo) -> str:
+    """Numbered list of the latest expenses in the user's local time."""
+    if not expenses:
+        return t(language, "last_empty")
+    lines = []
+    for number, expense in enumerate(expenses, start=1):
+        emoji, _ = category_label(language, expense.category.slug)
+        when = expense.created_at.astimezone(tz).strftime("%d.%m %H:%M")
+        note = f" · {escape(expense.note)}" if expense.note else ""
+        amount = format_money(expense.amount_minor, expense.currency)
+        lines.append(f"{number}. {when} · {emoji} {amount}{note}")
+    return t(language, "last_title", lines="\n".join(lines))
