@@ -31,6 +31,21 @@ TEXTS: dict[str, dict[str, str]] = {
         "language_changed": "Язык интерфейса: русский 🇷🇺",
         "access_denied": "⛔ У тебя нет доступа к этому боту.",
         "error_generic": "⚠️ Что-то пошло не так. Попробуй ещё раз позже.",
+        "saved": "✅ Записано: <b>{amount}</b>\n{emoji} {category}{note}",
+        "btn_ok": "👍 Верно",
+        "btn_change": "✏️ Изменить категорию",
+        "choose_category": "Выбери категорию:",
+        "category_changed": "Категория изменена",
+        "expense_not_found": "Расход не найден — возможно, он уже удалён.",
+        "unknown_command": "Не знаю такой команды. Список команд — /start",
+        "err_empty": "Напиши расход, например: <code>кофе 1500</code>",
+        "err_no_amount": "Не нашёл сумму 🤔 Напиши, например: <code>кофе 1500</code>",
+        "err_multiple_amounts": (
+            "Нашёл несколько чисел и не понял, какое из них сумма. "
+            "Оставь одно, например: <code>кофе 1500</code>"
+        ),
+        "err_non_positive": "Сумма должна быть больше нуля.",
+        "err_too_large": "Слишком большая сумма. Проверь, нет ли лишних нулей 🙂",
     },
     "en": {
         "start": (
@@ -56,6 +71,21 @@ TEXTS: dict[str, dict[str, str]] = {
         "language_changed": "Interface language: English 🇬🇧",
         "access_denied": "⛔ You don't have access to this bot.",
         "error_generic": "⚠️ Something went wrong. Please try again later.",
+        "saved": "✅ Saved: <b>{amount}</b>\n{emoji} {category}{note}",
+        "btn_ok": "👍 Correct",
+        "btn_change": "✏️ Change category",
+        "choose_category": "Choose a category:",
+        "category_changed": "Category changed",
+        "expense_not_found": "Expense not found — it may have been deleted already.",
+        "unknown_command": "I don't know that command. See /start for the list.",
+        "err_empty": "Send an expense, e.g. <code>coffee 1500</code>",
+        "err_no_amount": "I couldn't find an amount 🤔 Try: <code>coffee 1500</code>",
+        "err_multiple_amounts": (
+            "I found several numbers and can't tell which one is the amount. "
+            "Keep just one, e.g. <code>coffee 1500</code>"
+        ),
+        "err_non_positive": "The amount must be greater than zero.",
+        "err_too_large": "That amount is too large. Check for extra zeros 🙂",
     },
 }
 
