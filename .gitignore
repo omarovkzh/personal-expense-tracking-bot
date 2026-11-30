@@ -13,3 +13,18 @@ build/
 dist/
 .idea/
 .vscode/
+
+# OS / editor leftovers
+.DS_Store
+Thumbs.db
+*.swp
+*.log
+
+# Local env files (the .env.example template stays tracked)
+.env.*
+!.env.example
+
+# Test / type-check artefacts
+.coverage
+htmlcov/
+.mypy_cache/
